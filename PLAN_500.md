@@ -39,13 +39,13 @@ Order and theme per niche; 21 reels each unless changed.
 
 | # | niche | series | theme | status |
 |---|-------|--------|-------|--------|
-| P2-1 | AI & Tech Tools | aitools3 | midnight-purple | todo |
-| P2-2 | Personal Finance | money2 | finance-blue | todo |
-| P2-3 | Fitness | fitness | dark | todo |
-| P2-4 | Beauty & Skincare | skincare | paper-mint | todo |
-| P2-5 | Travel | travel | cream-gold | todo |
-| P2-6 | Food & Recipes | recipes | notebook | todo |
-| P2-7 | Business & Marketing | marketing | finance-blue | todo |
+| P2-1 | AI & Tech Tools | aitools3 | midnight-purple | delivered |
+| P2-2 | Personal Finance | money2 | finance-blue | delivered |
+| P2-3 | Fitness | fitness | dark | delivered |
+| P2-4 | Beauty & Skincare | skincare | paper-mint | delivered |
+| P2-5 | Travel | travel | cream-gold | delivered |
+| P2-6 | Food & Recipes | recipes | notebook | delivered |
+| P2-7 | Business & Marketing | marketing | finance-blue | delivered |
 
 Notes: fitness / skincare / finance reels stay general and evidence-based (no medical or investment advice),
 with a "consult a professional" line where it matters.
