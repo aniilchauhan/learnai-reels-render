@@ -1,0 +1,107 @@
+name: Render Learn AI Daily series
+
+# Public repo → standard GitHub-hosted runners are free and unlimited.
+# Run from the Actions tab (or the API) with the series name, e.g. "howtech2" → backend/reels/topics_howtech2.py.
+# Output is committed to renders/<series>/ (videos, covers.zip, captions-hashtags.pdf).
+
+on:
+  workflow_dispatch:
+    inputs:
+      series:
+        description: "Series name: backend/reels/topics_<series>.py (or builtin21)"
+        required: true
+      voice:
+        description: "edge-tts voice"
+        default: en-US-GuyNeural
+      rate:
+        description: "Voice speed"
+        default: "+8%"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ inputs.series }}
+  cancel-in-progress: true
+
+env:
+  SERIES: ${{ inputs.series }}
+  VOICE: ${{ inputs.voice || 'en-US-GuyNeural' }}
+  RATE: ${{ inputs.rate || '+8%' }}
+
+jobs:
+  plan:
+    name: Audit and plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backend
+            .github
+      - uses: ./.github/actions/reel-setup
+      - name: Layout audit
+        id: plan
+        run: |
+          python backend/scripts/render_learnai_series.py audit --series "$SERIES" || echo "::warning::Some reels have layout warnings"
+          echo "matrix=$(python backend/scripts/render_learnai_series.py plan --series "$SERIES" --chunk 3)" >> "$GITHUB_OUTPUT"
+
+  render:
+    name: Render reel ${{ matrix.topic }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        topic: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backend
+            .github
+      - uses: ./.github/actions/reel-setup
+      - name: Render with voice + sound effects
+        run: |
+          python backend/scripts/render_learnai_series.py render --series "$SERIES" --topic "${{ matrix.topic }}" \
+            --voice "$VOICE" --rate="$RATE" --out-dir out/videos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ strategy.job-index }}
+          path: out/videos/*.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  package:
+    name: Covers, captions PDF and commit
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backend
+            .github
+      - uses: ./.github/actions/reel-setup
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reel-*
+          path: out/learn-ai-daily/videos
+          merge-multiple: true
+      - name: Covers ZIP + captions/hashtags PDF
+        run: python backend/scripts/render_learnai_series.py package --series "$SERIES" --out-dir out/learn-ai-daily
+      - name: Commit renders/<series>
+        run: |
+          rm -rf "renders/$SERIES" && mkdir -p "renders/$SERIES"
+          cp -r out/learn-ai-daily/videos out/learn-ai-daily/covers.zip out/learn-ai-daily/captions-hashtags.pdf "renders/$SERIES/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add --sparse "renders/$SERIES"
+          git commit -m "Render $SERIES [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i*5)); done

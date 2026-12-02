@@ -1,0 +1,11 @@
+{
+  "name": "clipforge-render-tools",
+  "private": true,
+  "description": "Node tools the Flask backend shells out to for frame-accurate ClipForge renders (HyperFrames: headless Chrome + FFmpeg). Install with: npm install (in this folder)",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "hyperframes": "0.9.92"
+  }
+}

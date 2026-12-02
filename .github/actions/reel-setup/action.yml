@@ -1,0 +1,39 @@
+name: Learn AI Daily reel setup
+description: Python, Node, ffmpeg, Chromium, emoji font, HyperFrames, fonts and edge-tts for the reel pipeline
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: pip
+        cache-dependency-path: backend/requirements.txt
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - name: System packages
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+        # GitHub's Ubuntu runners ship Google Chrome; installing snap Chromium is flaky (snap store outages)
+        # and snap Chromium can't read /tmp. Fall back to Chromium only if Chrome is missing.
+        BROWSER=$(command -v google-chrome || command -v google-chrome-stable || true)
+        if [ -z "$BROWSER" ]; then sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium; BROWSER=$(command -v chromium || command -v chromium-browser); fi
+        echo "HYPERFRAMES_BROWSER_PATH=$BROWSER" >> "$GITHUB_ENV"
+        "$BROWSER" --version
+        echo "HYPERFRAMES_NO_TELEMETRY=1" >> "$GITHUB_ENV"
+        echo "HYPERFRAMES_NO_UPDATE_CHECK=1" >> "$GITHUB_ENV"
+        echo "HYPERFRAMES_NO_CAPTURE_DOTENV=1" >> "$GITHUB_ENV"
+        echo "DO_NOT_TRACK=1" >> "$GITHUB_ENV"
+    - name: Python packages
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install -r backend/requirements.txt
+    - name: Render tools and fonts
+      shell: bash
+      run: |
+        npm install --prefix backend/render_tools --no-audit --no-fund
+        mkdir -p ~/fonts && npm install --prefix ~/fonts --no-audit --no-fund \
+          @fontsource/bebas-neue @fontsource/plus-jakarta-sans @fontsource/jetbrains-mono
