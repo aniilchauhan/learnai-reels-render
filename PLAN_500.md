@@ -9,15 +9,15 @@ Write order after body: history, animals, space, aiexplained, phonehacks, brands
 
 | # | name | series | theme | status |
 |---|------|--------|-------|--------|
-| 1 | myths | Tech Myth vs Fact | dark | released |
-| 2 | indiatech | India Tech | cream-gold | rendering |
-| 3 | appsinside | How Apps Work Inside | midnight-purple | released |
+| 1 | myths | Tech Myth vs Fact | dark | delivered |
+| 2 | indiatech | India Tech | cream-gold | delivered |
+| 3 | appsinside | How Apps Work Inside | midnight-purple | delivered |
 | 4 | aiexplained | AI Explained Simply | midnight-purple | todo |
-| 5 | space | Space & Universe | dark | todo |
-| 6 | psychology | Psychology Facts | notebook | rendering |
-| 7 | body | Human Body Facts | paper-mint | rendering |
-| 8 | history | History's Turning Points | cream-gold | todo |
-| 9 | animals | Animal Superpowers | paper-mint | todo |
+| 5 | space | Space & Universe | dark | rendering |
+| 6 | psychology | Psychology Facts | notebook | delivered |
+| 7 | body | Human Body Facts | paper-mint | delivered |
+| 8 | history | History's Turning Points | cream-gold | rendering |
+| 9 | animals | Animal Superpowers | paper-mint | rendering |
 | 10 | phonehacks | Phone Hidden Features | midnight-purple | todo |
 | 11 | brands | How Big Brands Make Money | finance-blue | todo |
 | 12 | inventions | Inventions That Changed Everything | cream-gold | todo |
