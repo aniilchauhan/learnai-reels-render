@@ -33,3 +33,19 @@ Write order after body: history, animals, space, aiexplained, phonehacks, brands
 | 22 | aitools2 | AI Tools & Tips 2 | midnight-purple | todo |
 | 23 | howtech3 | How Tech Works 3 | dark | todo |
 | 24 | cyber2 | Scam Alert 2 | cream-gold | todo |
+
+## Phase 2 (after the 500 are done) — niches requested by Anil
+Order and theme per niche; 21 reels each unless changed.
+
+| # | niche | series | theme | status |
+|---|-------|--------|-------|--------|
+| P2-1 | AI & Tech Tools | aitools3 | midnight-purple | todo |
+| P2-2 | Personal Finance | money2 | finance-blue | todo |
+| P2-3 | Fitness | fitness | dark | todo |
+| P2-4 | Beauty & Skincare | skincare | paper-mint | todo |
+| P2-5 | Travel | travel | cream-gold | todo |
+| P2-6 | Food & Recipes | recipes | notebook | todo |
+| P2-7 | Business & Marketing | marketing | finance-blue | todo |
+
+Notes: fitness / skincare / finance reels stay general and evidence-based (no medical or investment advice),
+with a "consult a professional" line where it matters.
