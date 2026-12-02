@@ -12,8 +12,8 @@ Write order after body: history, animals, space, aiexplained, phonehacks, brands
 | 1 | myths | Tech Myth vs Fact | dark | delivered |
 | 2 | indiatech | India Tech | cream-gold | delivered |
 | 3 | appsinside | How Apps Work Inside | midnight-purple | delivered |
-| 4 | aiexplained | AI Explained Simply | midnight-purple | rendering |
-| 5 | space | Space & Universe | dark | rendering |
+| 4 | aiexplained | AI Explained Simply | midnight-purple | delivered |
+| 5 | space | Space & Universe | dark | delivered |
 | 6 | psychology | Psychology Facts | notebook | delivered |
 | 7 | body | Human Body Facts | paper-mint | delivered |
 | 8 | history | History's Turning Points | cream-gold | delivered |
