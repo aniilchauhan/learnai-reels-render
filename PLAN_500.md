@@ -24,14 +24,14 @@ Write order after body: history, animals, space, aiexplained, phonehacks, brands
 | 13 | productivity | Productivity Science | notebook | delivered |
 | 14 | food | Food Science | paper-mint | delivered |
 | 15 | geography | Countries & Maps | finance-blue | delivered |
-| 16 | futuretech | Future Tech | dark | todo |
-| 17 | techfails | Famous Tech Failures | cream-gold | todo |
-| 18 | cars | How Cars & EVs Work | dark | todo |
-| 19 | home | Smart Home & Appliances | paper-mint | todo |
-| 20 | privacy | Privacy & Your Data | finance-blue | todo |
-| 21 | science | Everyday Science | dark | todo |
-| 22 | aitools2 | AI Tools & Tips 2 | midnight-purple | todo |
-| 23 | howtech3 | How Tech Works 3 | dark | todo |
+| 16 | futuretech | Future Tech | dark | delivered |
+| 17 | techfails | Famous Tech Failures | cream-gold | delivered |
+| 18 | cars | How Cars & EVs Work | dark | delivered |
+| 19 | home | Smart Home & Appliances | paper-mint | delivered |
+| 20 | privacy | Privacy & Your Data | finance-blue | delivered |
+| 21 | science | Everyday Science | dark | delivered |
+| 22 | aitools2 | AI Tools & Tips 2 | midnight-purple | delivered |
+| 23 | howtech3 | How Tech Works 3 | dark | delivered |
 | 24 | cyber2 | Scam Alert 2 | cream-gold | todo |
 
 ## Phase 2 (after the 500 are done) — niches requested by Anil
