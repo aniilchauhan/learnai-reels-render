@@ -32,7 +32,7 @@ Write order after body: history, animals, space, aiexplained, phonehacks, brands
 | 21 | science | Everyday Science | dark | delivered |
 | 22 | aitools2 | AI Tools & Tips 2 | midnight-purple | delivered |
 | 23 | howtech3 | How Tech Works 3 | dark | delivered |
-| 24 | cyber2 | Scam Alert 2 | cream-gold | todo |
+| 24 | cyber2 | Scam Alert 2 | cream-gold | delivered |
 
 ## Phase 2 (after the 500 are done) — niches requested by Anil
 Order and theme per niche; 21 reels each unless changed.
