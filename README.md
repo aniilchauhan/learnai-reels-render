@@ -8,8 +8,8 @@ This repo is public so GitHub Actions standard runners are free.
 ## Render a series
 
 Actions → **Render Learn AI Daily series** → Run workflow → series name (e.g. `howtech2`).
-Each series lives in `backend/reels/topics_<series>.py`. Output lands in `renders/<series>/`:
-`videos/*.mp4`, `covers.zip`, `captions-hashtags.pdf`.
+Each series lives in `backend/reels/topics_<series>.py`. Output is published as the GitHub release `series-<series>`:
+every mp4, an all-videos zip, `covers.zip` and `captions-hashtags.pdf`.
 
 ## Local
 
