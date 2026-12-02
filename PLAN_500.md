@@ -18,8 +18,8 @@ Write order after body: history, animals, space, aiexplained, phonehacks, brands
 | 7 | body | Human Body Facts | paper-mint | delivered |
 | 8 | history | History's Turning Points | cream-gold | delivered |
 | 9 | animals | Animal Superpowers | paper-mint | delivered |
-| 10 | phonehacks | Phone Hidden Features | midnight-purple | todo |
-| 11 | brands | How Big Brands Make Money | finance-blue | todo |
+| 10 | phonehacks | Phone Hidden Features | midnight-purple | delivered |
+| 11 | brands | How Big Brands Make Money | finance-blue | delivered |
 | 12 | inventions | Inventions That Changed Everything | cream-gold | todo |
 | 13 | productivity | Productivity Science | notebook | todo |
 | 14 | food | Food Science | paper-mint | todo |
