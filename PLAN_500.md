@@ -21,7 +21,7 @@ Write order after body: history, animals, space, aiexplained, phonehacks, brands
 | 10 | phonehacks | Phone Hidden Features | midnight-purple | delivered |
 | 11 | brands | How Big Brands Make Money | finance-blue | delivered |
 | 12 | inventions | Inventions That Changed Everything | cream-gold | delivered |
-| 13 | productivity | Productivity Science | notebook | todo |
+| 13 | productivity | Productivity Science | notebook | delivered |
 | 14 | food | Food Science | paper-mint | delivered |
 | 15 | geography | Countries & Maps | finance-blue | delivered |
 | 16 | futuretech | Future Tech | dark | todo |
