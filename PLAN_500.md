@@ -4,15 +4,18 @@ Started 2026-12-02. Each series = `backend/reels/topics_<name>.py`, rendered by 
 workflow and published as release `series-<name>`. Rules: hand-written, documented facts only, no duplicates of
 earlier slugs (check all `topics_*.py`), audit clean + snapshot review before render.
 
+Delivery: download each release's `<name>-videos.zip`, `covers.zip`, `captions-hashtags.pdf`, repack as one zip per series.
+Write order after body: history, animals, space, aiexplained, phonehacks, brands, inventions, productivity, food, geography, futuretech, techfails, cars, home, privacy, science, aitools2, howtech3, cyber2.
+
 | # | name | series | theme | status |
 |---|------|--------|-------|--------|
-| 1 | myths | Tech Myth vs Fact | dark | writing |
-| 2 | indiatech | India Tech | cream-gold | todo |
-| 3 | appsinside | How Apps Work Inside | midnight-purple | todo |
+| 1 | myths | Tech Myth vs Fact | dark | released |
+| 2 | indiatech | India Tech | cream-gold | rendering |
+| 3 | appsinside | How Apps Work Inside | midnight-purple | released |
 | 4 | aiexplained | AI Explained Simply | midnight-purple | todo |
 | 5 | space | Space & Universe | dark | todo |
-| 6 | psychology | Psychology Facts | notebook | todo |
-| 7 | body | Human Body Facts | paper-mint | todo |
+| 6 | psychology | Psychology Facts | notebook | rendering |
+| 7 | body | Human Body Facts | paper-mint | rendering |
 | 8 | history | History's Turning Points | cream-gold | todo |
 | 9 | animals | Animal Superpowers | paper-mint | todo |
 | 10 | phonehacks | Phone Hidden Features | midnight-purple | todo |
