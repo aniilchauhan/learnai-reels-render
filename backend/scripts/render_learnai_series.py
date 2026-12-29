@@ -29,6 +29,21 @@ from reels.spec import load_series  # noqa: E402
 DEFAULT_FONTS = Path.home() / "fonts" / "node_modules" / "@fontsource"
 
 
+def parse_topics(spec: str, count: int) -> list[int]:
+    """'all' or '1,2,5' → reel numbers. Rejects 0, negatives and numbers past the end, which would
+    otherwise render the wrong reel (topics[-1]) or crash halfway through a CI run."""
+    if str(spec).strip() == "all":
+        return list(range(1, count + 1))
+    try:
+        nums = [int(x) for x in str(spec).split(",") if x.strip()]
+    except ValueError:
+        raise SystemExit(f"--topic must be 'all' or reel numbers like 1,2,3 (got {spec!r})")
+    bad = [n for n in nums if not 1 <= n <= count]
+    if not nums or bad:
+        raise SystemExit(f"--topic {spec!r}: this series has reels 1–{count}")
+    return nums
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["plan", "audit", "render", "package"])
@@ -45,7 +60,7 @@ def main() -> None:
 
     topics = load_series(a.series)
     out = a.out_dir.resolve()
-    nums = list(range(1, len(topics) + 1)) if a.topic == "all" else [int(x) for x in str(a.topic).split(",")]
+    nums = parse_topics(a.topic, len(topics))
 
     if a.command == "plan":
         groups = [nums[i:i + a.chunk] for i in range(0, len(nums), a.chunk)]

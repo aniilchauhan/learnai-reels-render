@@ -1,0 +1,33 @@
+name: Check series
+
+# Fast offline check (~1 minute, no browser, voice or network): every series imports, every reel has its
+# cover/caption, slugs are unique across series and every reel's HTML builds. Catches broken
+# topics_<series>.py files before a 20+ minute render. Public repo → standard runners are free.
+on:
+  pull_request:
+    paths: ["backend/**", ".github/workflows/check.yml"]
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements-dev.txt
+      - run: python -m pytest -q -p no:cacheprovider backend/tests

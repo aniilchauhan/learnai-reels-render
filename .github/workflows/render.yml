@@ -36,6 +36,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      expected: ${{ steps.plan.outputs.expected }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,6 +49,7 @@ jobs:
         run: |
           python backend/scripts/render_learnai_series.py audit --series "$SERIES" || echo "::warning::Some reels have layout warnings"
           echo "matrix=$(python backend/scripts/render_learnai_series.py plan --series "$SERIES" --chunk 3)" >> "$GITHUB_OUTPUT"
+          echo "expected=$(python backend/scripts/render_learnai_series.py plan --series "$SERIES" | python -c 'import json,sys; print(len(json.load(sys.stdin)))')" >> "$GITHUB_OUTPUT"
 
   render:
     name: Render reel ${{ matrix.topic }}
@@ -67,8 +69,10 @@ jobs:
             .github
       - uses: ./.github/actions/reel-setup
       - name: Render with voice + sound effects
+        env:
+          TOPIC: ${{ matrix.topic }}
         run: |
-          python backend/scripts/render_learnai_series.py render --series "$SERIES" --topic "${{ matrix.topic }}" \
+          python backend/scripts/render_learnai_series.py render --series "$SERIES" --topic "$TOPIC" \
             --voice "$VOICE" --rate="$RATE" --out-dir out/videos
       - uses: actions/upload-artifact@v4
         with:
@@ -99,12 +103,21 @@ jobs:
       - name: Publish release series-<name>
         env:
           GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.plan.outputs.expected }}
         run: |
           cd out/learn-ai-daily
-          ls videos | wc -l
+          GOT=$(ls videos/*.mp4 2>/dev/null | wc -l)
+          echo "$GOT of $EXPECTED reels rendered"
           TAG="series-$SERIES"
+          # A run where some renders failed must not replace an earlier complete release.
+          # Use "Re-run failed jobs": finished reels are kept as artifacts and the release is rebuilt.
+          if [ "$GOT" -lt "$EXPECTED" ] && gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Only $GOT of $EXPECTED reels rendered; kept the existing $TAG release. Re-run the failed jobs."
+            exit 1
+          fi
           gh release delete "$TAG" --yes --cleanup-tag -R "$GITHUB_REPOSITORY" 2>/dev/null || true
           (cd videos && zip -q -0 "../$SERIES-videos.zip" *.mp4)
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "$SERIES ($(ls videos | wc -l) reels)" \
             --notes "Learn AI Daily · $SERIES · voice $VOICE. Individual reels, covers.zip, captions-hashtags.pdf and an all-videos zip." \
             videos/*.mp4 covers.zip captions-hashtags.pdf "$SERIES-videos.zip"
+          [ "$GOT" -eq "$EXPECTED" ] || { echo "::error::Only $GOT of $EXPECTED reels rendered (published what there is)"; exit 1; }
