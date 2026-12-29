@@ -19,3 +19,12 @@ npm install --prefix backend/render_tools
 python backend/scripts/render_learnai_series.py audit  --series howtech2
 python backend/scripts/render_learnai_series.py render --series howtech2 --topic 1 --out-dir out/videos
 ```
+
+## Check before rendering
+
+```bash
+pip install -r backend/requirements-dev.txt
+python -m pytest -q backend/tests   # every series loads, slugs unique, every reel's HTML builds (no browser needed)
+```
+
+The same check runs on pull requests that change `backend/` (**Check series** workflow).
