@@ -92,3 +92,15 @@ def test_topic_numbers_are_checked():
     for bad in ("0", "4", "-1", "x", ""):
         with pytest.raises(SystemExit):
             parse_topics(bad, 3)
+
+
+def test_unknown_series_gives_a_clear_error(tmp_path):
+    sys.path.insert(0, str(BACKEND / "scripts"))
+    from render_learnai_series import available_series, load_topics
+
+    assert set(SERIES) == set(available_series())
+    with pytest.raises(SystemExit, match="Unknown series 'howtek'.*howtech2"):
+        load_topics("howtek")
+    with pytest.raises(SystemExit, match="No reels found"):
+        load_topics(str(tmp_path))  # empty spec folder
+    assert len(load_topics("howtech2")) > 0

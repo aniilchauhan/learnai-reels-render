@@ -34,6 +34,6 @@ runs:
     - name: Render tools and fonts
       shell: bash
       run: |
-        npm install --prefix backend/render_tools --no-audit --no-fund
+        npm ci --prefix backend/render_tools --no-audit --no-fund
         mkdir -p ~/fonts && npm install --prefix ~/fonts --no-audit --no-fund \
           @fontsource/bebas-neue @fontsource/plus-jakarta-sans @fontsource/jetbrains-mono
